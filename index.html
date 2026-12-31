@@ -129,7 +129,7 @@ A('.rv,[data-n]').forEach(e=>io.observe(e));
 }</script>
 <script>{
 // 익명 방문 횟수 집계(개인정보 수집 없음)
-const q=new URLSearchParams(location.search).get('v')||'',v=/^[a-z0-9]{1,8}$/.test(q)?q:'web';let me=0;try{me=localStorage.pfMe}catch(e){}
+const v=new URLSearchParams(location.search).get('v')==='test'?'test':'all';let me=0;try{me=localStorage.pfMe}catch(e){}
 if(location.hostname.endsWith('github.io')&&(v==='test'||!me&&!navigator.webdriver)){
 const h=k=>fetch('https://abacus.jasoncameron.dev/hit/gustnp-portfolio/'+v+'-'+k,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
 const day=new Date(Date.now()+324e5).toISOString().slice(0,10).replace(/-/g,'');

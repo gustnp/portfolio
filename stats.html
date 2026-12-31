@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>방문 집계</title>
 <style>body{margin:0;font:16px/1.6 Pretendard,system-ui,sans-serif;color:#0f1115;background:#fff;word-break:keep-all}main{max-width:560px;margin:auto;padding:48px 20px}h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 8px}p{margin:0;color:#5b6170}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:12px 0;border-bottom:1px solid #e6e8ec;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#5b6170;font-weight:500}td{font-weight:600}button{margin-top:28px;font:inherit;font-weight:600;padding:12px 22px;border:0;border-radius:99px;background:#1f4bff;color:#fff;cursor:pointer}</style></head><body><main>
 <h1>방문 집계</h1><p id="m">불러오는 중</p>
-<table style="margin-top:24px"><thead><tr><th>링크</th><th>연 횟수</th><th>절반 이상 읽음</th></tr></thead><tbody id="a"></tbody></table>
-<h2>지원서 링크, 최근 14일</h2><table><tbody id="d"></tbody></table><button id="r">새로고침</button>
+<table style="margin-top:24px"><thead><tr><th></th><th>연 횟수</th><th>절반 이상 읽음</th></tr></thead><tbody id="a"></tbody></table>
+<h2>날짜별, 최근 14일</h2><table><tbody id="d"></tbody></table><button id="r">새로고침</button>
 <script>
 try{localStorage.pfMe=1}catch(e){}
 const T=new URLSearchParams(location.search).has('test');
@@ -10,8 +10,8 @@ const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,t));
 const get=async k=>{try{const r=await fetch('https://abacus.jasoncameron.dev/get/gustnp-portfolio/'+k,{cache:'no-store'});if(r.status===404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}};
 const row=c=>'<tr>'+c.map(x=>'<td>'+(x===null?'확인 못 함':x)+'</td>').join('')+'</tr>';
 async function load(){$('m').textContent='불러오는 중';let bad=0;const g=async k=>{const v=await get(k);if(v===null)bad=1;await wait(120);return v};
-let h='';for(const [v,n] of [['a1','지원서 링크'],['web','일반 링크'],...(T?[['test','점검용']]:[])])h+=row([n,await g(v+'-open'),await g(v+'-read')]);$('a').innerHTML=h;
-let d='';for(let i=0;i<14;i++){const s=new Date(Date.now()+324e5-i*864e5).toISOString().slice(0,10),n=await g((T?'test':'a1')+'-d'+s.replace(/-/g,''));if(n!==0)d+=row([s.replace(/-/g,'.'),n])}
+let h='';for(const [v,n] of [T?['test','점검용']:['all','전체 방문']])h+=row([n,await g(v+'-open'),await g(v+'-read')]);$('a').innerHTML=h;
+let d='';for(let i=0;i<14;i++){const s=new Date(Date.now()+324e5-i*864e5).toISOString().slice(0,10),n=await g((T?'test':'all')+'-d'+s.replace(/-/g,''));if(n!==0)d+=row([s.replace(/-/g,'.'),n])}
 $('d').innerHTML=d||'<tr><td>아직 연 기록이 없습니다</td></tr>';
 $('m').textContent=bad?'일부 숫자를 불러오지 못했습니다. 잠시 뒤 새로고침하세요.':new Date().toLocaleString('ko-KR')+' 기준. 이 화면을 연 브라우저는 집계에서 빠집니다.'}
 $('r').onclick=load;load();
