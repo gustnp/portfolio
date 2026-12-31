@@ -106,7 +106,7 @@ footer{padding:112px 0 56px;background:#0f1115;color:#fff;text-align:center;word
 <div class="row"><b>인턴</b><ul><li>통영국제음악재단, 2015.01–2015.04</li><li>세이브더칠드런코리아 홍보팀, 2013.03–2013.07</li></ul></div>
 <div class="row"><b>학력</b><ul><li>가톨릭대학교 영어영문학 졸업</li><li>영국 St. Mary's University 교환학생, 2013.09–2014.07</li></ul></div>
 <div class="row"><b>기술</b><ul><li>뉴스·공시 API 연동과 파이썬 데이터 수집</li><li>Claude Code로 웹 화면 제작과 업무 자동화</li></ul></div></div></section>
-<footer><div class="w"><h2>기부한 마음이 현장의 변화가 될 때까지,<br>끝까지 맡겠습니다.</h2><p class="hi">끝까지 읽어 주셔서 고맙습니다. 만나서 더 자세히 말씀드리고 싶습니다.</p><a class="ml" href="mailto:water8495@gmail.com">water8495@gmail.com</a><p class="sm">박현수 · 방문 횟수만 익명으로 집계합니다.</p></div></footer>
+<footer><div class="w"><h2>기부한 마음이 현장의 변화가 될 때까지,<br>끝까지 맡겠습니다.</h2><p class="hi">끝까지 읽어 주셔서 고맙습니다. 만나서 더 자세히 말씀드리고 싶습니다.</p><a class="ml" href="mailto:water8495@gmail.com">water8495@gmail.com</a><p class="sm">박현수 · 방문 통계에 Google 애널리틱스를 사용합니다.</p></div></footer>
 <script>{
 const $=q=>document.querySelector(q),A=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
@@ -128,14 +128,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 A('.rv,[data-n]').forEach(e=>io.observe(e));
 }</script>
 <script>{
-// 익명 방문 횟수 집계(개인정보 수집 없음)
-const v=new URLSearchParams(location.search).get('v')==='test'?'test':'all';let me=0;try{me=localStorage.pfMe}catch(e){}
-if(location.hostname.endsWith('github.io')&&(v==='test'||!me&&!navigator.webdriver)){
-const h=k=>fetch('https://abacus.jasoncameron.dev/hit/gustnp-portfolio/'+v+'-'+k,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
-const day=new Date(Date.now()+324e5).toISOString().slice(0,10).replace(/-/g,'');
-let on=0,sec=0,deep=0,done=0;
-const go=()=>{if(document.hidden)return;if(!on){on=1;h('open');h('d'+day)}};go();document.addEventListener('visibilitychange',go);
-addEventListener('scroll',()=>{if(scrollY+innerHeight>document.documentElement.scrollHeight*.5)deep=1},{passive:true});
-const t=setInterval(()=>{if(!document.hidden)sec++;if(sec>=30&&deep&&!done){done=1;h('read');clearInterval(t)}},1000)}
+// Google 애널리틱스. 주소 뒤에 ?me=1을 붙여 연 브라우저는 집계에서 뺀다(?me=0이면 해제)
+const m=new URLSearchParams(location.search).get('me');let me=null;
+try{if(m==='1')localStorage.pfMe=1;if(m==='0')localStorage.removeItem('pfMe');me=localStorage.pfMe}catch(e){}
+if(location.hostname==='gustnp.github.io'&&!me){
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-ZZGDS8H1J9',{allow_google_signals:false,allow_ad_personalization_signals:false});
+const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-ZZGDS8H1J9';document.head.append(g)}
 }</script>
 </body></html>
